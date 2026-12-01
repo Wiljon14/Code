@@ -1422,7 +1422,7 @@ while running:
             if event.type == pygame.QUIT:
                 running = False
 
-        
+        main_screen("")
         main_screen(game_input(""))
         characters["allied"]["player"]["play_time"] += 1
 

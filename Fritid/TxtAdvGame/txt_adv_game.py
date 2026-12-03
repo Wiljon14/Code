@@ -2,6 +2,7 @@ import random
 import pathlib
 import pygame
 import yaml
+import math
 from copy import deepcopy
 from yaml import load, Loader
 
@@ -83,7 +84,8 @@ crafting_recipes = data_loader("crafting_recipes","txt_adv_data")
 main_menu_buttons = data_loader("button_values","txt_adv_data")["main_menu_buttons"]
 save_file_selector_buttons = data_loader("button_values","txt_adv_data")["save_file_selector_buttons"]
 character_creation_buttons = data_loader("button_values","txt_adv_data")["character_creation_buttons"]
-
+main_game_ui_buttons = data_loader("button_values","txt_adv_data")["main_game_ui_buttons"]
+map_buttons = data_loader("button_values","txt_adv_data")["map_buttons"]
 
 shop_items = [ #items in the shop
     raw_item_value["iron sword"],
@@ -201,13 +203,19 @@ def update_visual(*input_text : str):
         #screen.blit(text, textRect)
         visual_text(text, 0, 0, 24, "Black")
 
-        visual_text(str(input_text), screen_x * 0.2, screen_y * 0.7,24,"black")
+        if "map" in primary_game_state:
+            rect = pygame.rect.Rect(50, 50, screen_x - 100, screen_y - 100)
+            pygame.draw.rect(screen, "burlywood", rect)
+            rect = pygame.rect.Rect(60, 60, screen_x - 120, screen_y - 120)
+            pygame.draw.rect(screen, "burlywood1", rect)
+        else:
+            visual_text(str(input_text), screen_x * 0.2, screen_y * 0.7,24,"black")
 
-        stat_menu()
-        if battle_over == False:
-            battle_stat_menu()
+            stat_menu()
+            if battle_over == False:
+                battle_stat_menu()
 
-        text_menu()
+            text_menu()
 
     show_buttons()
     return
@@ -1267,18 +1275,7 @@ def player_died():
     battle_over = True
     return
 
-#Pre-game choices
-def name_select(redo):
-    global characters
-    game_print("clear_text")
-    if redo is False:
-        game_print("What's your name?")
-    if redo is True:
-        game_print("Please enter name")
-    characters["allied"]["player"]["name"] = game_input("").capitalize()
-    if characters["allied"]["player"]["name"] == "":
-        name_select(True)
-
+#loaders
 def game_start_up():
     global existing_buttons 
     global primary_game_state
@@ -1303,6 +1300,7 @@ def load_save_file():
 
 def button_loader():
     global existing_buttons
+    existing_buttons = {}
     #main menu buttons
     if "main_menu" == primary_game_state:
         existing_buttons = main_menu_buttons
@@ -1343,12 +1341,31 @@ def button_loader():
             temp_button["effect_2"] = i
             existing_buttons[i] = temp_button
             i_num += 1
-while running:
+    elif "game" == primary_game_state:
+        existing_buttons = main_game_ui_buttons
+    elif "game map" == primary_game_state:
+        i_num = 0
+        for i in areas:
+            temp_button = {}
+            temp_button["start"] = 100 + i_num * 200
+            temp_button["top"] = (screen_y/2) + 250 * math.sin(i_num * 90)
+            temp_button["width"] = 200
+            temp_button["height"] = 24
+            temp_button["colour"] = "white"
+            temp_button["text"] = i
+            temp_button["text_size"] = 24
+            temp_button["text_colour"] = "black"
+            temp_button["effect"] = "map"
+            temp_button["effect_2"] = i
+            existing_buttons[i] = temp_button
+            i_num += 1
+        #existing_buttons = map_buttons
 
+
+while running:
+    button_loader()
 #Main menu stuff
-    if "main_menu" in primary_game_state:
-        button_loader()
-        
+    if "main_menu" in primary_game_state:        
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
@@ -1359,15 +1376,12 @@ while running:
                 button_effect, button_effect_2, button = is_button_pressed()
                 if button_effect == "start":
                     primary_game_state = "main_menu save_files"
-                    break
 
                 elif button_effect == "quit":
                     running = False       
-                    break         
 
                 elif button_effect == "go_to":
                     primary_game_state = button_effect_2
-                    break
 
                 elif button_effect == "start_save_file":
                     save_file_date = data_loader(button, "save_data")
@@ -1377,7 +1391,6 @@ while running:
                     else:
                         load_save_file()
                         primary_game_state = "game"
-                    break
 
                 elif button_effect == "delete_save":
                     data_writer(button_effect_2,"save_data",None)
@@ -1413,19 +1426,27 @@ while running:
                     if place_writting_in == "name_selector" and place_writting_in != "":
                         if characters["allied"]["player"]["name"] != "":
                             characters["allied"]["player"]["name"] = characters["allied"]["player"]["name"][: -1]
-
 #Game stuff
     elif "game" in primary_game_state:
-        existing_buttons = {}
-
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
+            elif event.type == pygame.MOUSEBUTTONDOWN:
+                pygame.key.stop_text_input()
+                place_writting_in = ""
+
+                button_effect, button_effect_2, button = is_button_pressed()
+                if button_effect == "open_map":
+                    primary_game_state = "game map"
+
+                elif button_effect == "map":
+                    primary_game_state = "game"
+                    area = button_effect_2
 
         main_screen("")
-        main_screen(game_input(""))
+        #main_screen(game_input(""))
         characters["allied"]["player"]["play_time"] += 1
-
+#Other stuff
     update_visual()
     pygame.display.flip()
     clock.tick(30) #fps limit

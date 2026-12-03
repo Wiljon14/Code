@@ -150,3 +150,44 @@ character_creation_buttons:
     text_size: 24
     top: 550
     width: 200
+
+
+
+main_game_ui_buttons:  
+  map_button:
+    colour: burlywood1
+    effect: open_map
+    effect_2: ''
+    height: 80
+    start: 1100
+    text: Map
+    text_colour: black
+    text_size: 24
+    top: 600
+    width: 80
+
+
+
+map_buttons:  
+  home:
+    colour: white
+    effect: map
+    effect_2: 'home'
+    height: 24
+    start: 300
+    text: Home
+    text_colour: black
+    text_size: 24
+    top: 300
+    width: 120
+  forest:
+    colour: white
+    effect: map
+    effect_2: 'forest'
+    height: 24
+    start: 600
+    text: Forest
+    text_colour: black
+    text_size: 24
+    top: 600
+    width: 120

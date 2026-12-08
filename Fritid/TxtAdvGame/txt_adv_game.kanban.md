@@ -9,6 +9,10 @@
 #### equipment menu / new inventory menu
 <!-- id: task-1794912935955-337 -->
 
+#### make "game_input" work without pausing other stuff
+<!-- id: task-1795696879428-120 -->
+<!-- workload: hard -->
+
 #### add place to store data on if a certain window should be open
 <!-- id: task-1793873651565-57 -->
 
@@ -34,9 +38,11 @@
 
 ## In Progress
 
-#### make "game_input" work without pausing other stuff
-<!-- id: task-1795696879428-120 -->
-<!-- workload: hard -->
+#### inventory menu
+<!-- id: task-1796726125581-150 -->
+- [ ] design
+- [ ] make it work
+- [ ] pretty
 
 #### character creation screen
 <!-- id: task-1794909605395-198 -->

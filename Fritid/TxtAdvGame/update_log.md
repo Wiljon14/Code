@@ -1,7 +1,7 @@
 # update log
 ## xx/xx/xxxx: upd: 0.1.25 (indev)
 ### gameplay additions
-* added button in game for [map] 
+* added button in game for [map, save, main menu] 
 ### gameplay fixes / changes
 * fixed text going out of text window if the text is more than one line long
 * charactar creation

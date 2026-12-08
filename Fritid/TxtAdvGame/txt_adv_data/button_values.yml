@@ -154,40 +154,61 @@ character_creation_buttons:
 
 
 main_game_ui_buttons:  
+  inventory_button:
+    colour: burlywood3
+    effect: open_inventory
+    effect_2: ''
+    height: 24
+    start: 40
+    text: Inventory
+    text_colour: black
+    text_size: 24
+    top: 580
+    width: 130
   map_button:
     colour: burlywood1
     effect: open_map
     effect_2: ''
     height: 80
-    start: 1100
+    start: 40
     text: Map
     text_colour: black
     text_size: 24
-    top: 600
+    top: 625
+    width: 130
+
+
+inventory_buttons:
+  return_button:
+    colour: burlywood3
+    effect: go_to
+    effect_2: 'game'
+    height: 24
+    start: 40
+    text: Return
+    text_colour: black
+    text_size: 24
+    top: 650
     width: 80
-
-
-
-map_buttons:  
-  home:
-    colour: white
-    effect: map
-    effect_2: 'home'
+  main_menu_button:
+    colour: burlywood
+    effect: go_to
+    effect_2: 'main_menu'
     height: 24
-    start: 300
-    text: Home
+    start: 1080
+    text: Main menu
     text_colour: black
     text_size: 24
-    top: 300
-    width: 120
-  forest:
-    colour: white
-    effect: map
-    effect_2: 'forest'
+    top: 14
+    width: 140
+  save_button:
+    colour: burlywood
+    effect: save
+    effect_2: ''
     height: 24
-    start: 600
-    text: Forest
+    start: 1080
+    text: Save Game
     text_colour: black
     text_size: 24
-    top: 600
-    width: 120
+    top: 50
+    width: 140

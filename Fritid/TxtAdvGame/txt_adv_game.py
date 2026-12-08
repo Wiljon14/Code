@@ -85,7 +85,8 @@ main_menu_buttons = data_loader("button_values","txt_adv_data")["main_menu_butto
 save_file_selector_buttons = data_loader("button_values","txt_adv_data")["save_file_selector_buttons"]
 character_creation_buttons = data_loader("button_values","txt_adv_data")["character_creation_buttons"]
 main_game_ui_buttons = data_loader("button_values","txt_adv_data")["main_game_ui_buttons"]
-map_buttons = data_loader("button_values","txt_adv_data")["map_buttons"]
+inventory_buttons = data_loader("button_values","txt_adv_data")["inventory_buttons"]
+
 
 shop_items = [ #items in the shop
     raw_item_value["iron sword"],
@@ -203,12 +204,7 @@ def update_visual(*input_text : str):
         #screen.blit(text, textRect)
         visual_text(text, 0, 0, 24, "Black")
 
-        if "map" in primary_game_state:
-            rect = pygame.rect.Rect(50, 50, screen_x - 100, screen_y - 100)
-            pygame.draw.rect(screen, "burlywood", rect)
-            rect = pygame.rect.Rect(60, 60, screen_x - 120, screen_y - 120)
-            pygame.draw.rect(screen, "burlywood1", rect)
-        else:
+        if "game" == primary_game_state:
             visual_text(str(input_text), screen_x * 0.2, screen_y * 0.7,24,"black")
 
             stat_menu()
@@ -216,6 +212,17 @@ def update_visual(*input_text : str):
                 battle_stat_menu()
 
             text_menu()
+        elif "map" in primary_game_state:
+            rect = pygame.rect.Rect(50, 50, screen_x - 100, screen_y - 100)
+            pygame.draw.rect(screen, "burlywood", rect)
+            rect = pygame.rect.Rect(60, 60, screen_x - 120, screen_y - 120)
+            pygame.draw.rect(screen, "burlywood1", rect)
+        elif "inventory" in primary_game_state:
+            rect = pygame.rect.Rect(50, 50, screen_x - 100, screen_y - 100)
+            pygame.draw.rect(screen, "burlywood", rect)
+            rect = pygame.rect.Rect(60, 60, screen_x - 120, screen_y - 120)
+            pygame.draw.rect(screen, "burlywood1", rect)
+
 
     show_buttons()
     return
@@ -1359,9 +1366,8 @@ def button_loader():
             temp_button["effect_2"] = i
             existing_buttons[i] = temp_button
             i_num += 1
-        #existing_buttons = map_buttons
-
-
+    elif "game inventory" == primary_game_state:
+        existing_buttons = inventory_buttons
 while running:
     button_loader()
 #Main menu stuff
@@ -1439,10 +1445,18 @@ while running:
                 if button_effect == "open_map":
                     primary_game_state = "game map"
 
+                elif button_effect == "open_inventory":
+                    primary_game_state = "game inventory"
+
                 elif button_effect == "map":
                     primary_game_state = "game"
                     area = button_effect_2
 
+                elif button_effect == "go_to":
+                    primary_game_state = button_effect_2
+
+                elif button_effect == "save":
+                    save_game()
         main_screen("")
         #main_screen(game_input(""))
         characters["allied"]["player"]["play_time"] += 1

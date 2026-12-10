@@ -1,19 +1,2 @@
-allied_char:
-  player:
-    age: 16
-    class: mage
-    exp: 0
-    exp_to_level_up: 10
-    gold: 15
-    health: 20
-    level: 1
-    max_health: 20
-    name: William
-    play_time: 3954
-    power_modifier: 1.15
-    starting_max_health: 20
-    status_effects: {}
-area: forest
-inventory:
-- old spellbook page
-- health potion
+null
+...

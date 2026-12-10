@@ -44,12 +44,6 @@
 - [ ] make it work
 - [ ] pretty
 
-#### character creation screen
-<!-- id: task-1794909605395-198 -->
-- [x] design
-- [x] make it work
-- [ ] pretty
-
 #### main menu
 <!-- id: task-1794402745511-367 -->
 - [x] Buttons
@@ -63,15 +57,21 @@
 - [ ] make it look less bad
 - [x] FIX THE STATUS EFFECTS POSITION!!! :p
 
+## Done
+
 #### safe files
 <!-- id: task-1794402712364-240 -->
 - [x] save file
 - [x] write safe data
 - [x] read safe data
 - [x] system to actualy use them
-- [ ] way to delete save data
+- [x] way to delete save data
 
-## Done
+#### character creation screen
+<!-- id: task-1794909605395-198 -->
+- [x] design
+- [x] make it work
+- [x] pretty
 
 #### print text screen thingy mcbob stuff
 <!-- id: task-1793695675821-153 -->

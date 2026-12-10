@@ -60,6 +60,8 @@ characters = {
         
     }
 }
+characters["allied"] = deepcopy(allied_starting_value)
+
 #battle variables
 exp_gain = 0
 gold_gain = 0
@@ -67,6 +69,7 @@ turn = 0
 turn_order = []
 turn_in_turn_order = 0
 battle_over = True
+
 
 char_choice_class = ["knight","mage"]
 
@@ -174,7 +177,9 @@ def game_print(text):
             text_is_good_length_false == True
 #stat/other menus
 #----------------------------
-def update_visual(*input_text : str):
+def update_visual(input_text=""):
+    char_class = characters["allied"]["player"]["class"]
+
     #resets screen
     screen.fill("black")
     #menu visual
@@ -183,6 +188,42 @@ def update_visual(*input_text : str):
         visual_text(f"txt_adv_game_version_{game_version}",0,0,24,"black")
         if "character_creation" in primary_game_state:
             visual_text(active_save_file,0,24,24,"black")
+            #class info / flavor
+            rect = pygame.rect.Rect(350, 100, 550, 550)
+            pygame.draw.rect(screen, "black", rect)
+            rect = pygame.rect.Rect(360, 110, 530, 530)
+            pygame.draw.rect(screen, "white", rect)
+            visual_text(f"Class info: {char_class}",360, 110, 24, "black")
+            rect = pygame.rect.Rect(350, 134, 550, 10)
+            pygame.draw.rect(screen, "black", rect)
+            i_num = 0
+            for i in char_class_stats[char_class]["info_text"]:
+                visual_text(i,360, (144 + 25 * i_num), 24, "black")
+                i_num += 1
+
+            #class info / items
+            rect = pygame.rect.Rect(350, 450, 550, 10)
+            pygame.draw.rect(screen, "black", rect)
+            visual_text("Starting equipment: V", 360, 460, 24, "black")
+            rect = pygame.rect.Rect(350, 484, 550, 10)
+            pygame.draw.rect(screen, "black", rect)
+            i_num = 0
+            for i in char_class_stats[char_class]["starting_gear"]:
+                visual_text(i,360, (494 + 25 * i_num), 24, "black")
+                i_num += 1
+
+            #class info / stats
+            rect = pygame.rect.Rect(950, 90, 200, 400)
+            pygame.draw.rect(screen, "black", rect)
+            rect = pygame.rect.Rect(960, 100, 180, 380)
+            pygame.draw.rect(screen, "white", rect)        
+            visual_text(f"{char_class}: stats ",960, 100, 24, "black")
+            rect = pygame.rect.Rect(950, 124, 200, 10)
+            pygame.draw.rect(screen, "black", rect)
+            visual_text("Health: V", 960, 134, 24, "black")
+            visual_text(str(char_class_stats[char_class]["health_multi"]), 960, 158, 24, "black")
+            visual_text("Power: V", 960, 192, 24, "black")
+            visual_text(str(char_class_stats[char_class]["power_multi"]), 960, 216, 24, "black")
 
     #game visual
     elif "game" in primary_game_state:
@@ -1368,6 +1409,7 @@ def button_loader():
             i_num += 1
     elif "game inventory" == primary_game_state:
         existing_buttons = inventory_buttons
+
 while running:
     button_loader()
 #Main menu stuff

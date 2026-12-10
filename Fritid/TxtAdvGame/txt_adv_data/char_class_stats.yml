@@ -4,6 +4,11 @@ mage:
     starting_gear: 
         - old spellbook page
         - health potion
+    info_text:
+        - Mages use magical power to bring forth
+        - powerfull magic attacks.
+        - However from years of learing their bodys 
+        - have grown weak.
 
 knight:
     power_multi: 0.1 #power gain per level
@@ -11,3 +16,6 @@ knight:
     starting_gear: 
         - rusty iron sword
         - greater health potion
+    info_text:
+        - Knights are masters at swordsmanship,
+        - skilled with anykind of blade.

@@ -6,15 +6,8 @@
 
 ## To Do
 
-#### equipment menu / new inventory menu
-<!-- id: task-1794912935955-337 -->
-
-#### make "game_input" work without pausing other stuff
-<!-- id: task-1795696879428-120 -->
-<!-- workload: hard -->
-
-#### add place to store data on if a certain window should be open
-<!-- id: task-1793873651565-57 -->
+#### skriv en bra dokumentation
+<!-- id: task-1796899088410-737 -->
 
 #### center hp
 <!-- id: task-1792660934076-48 -->

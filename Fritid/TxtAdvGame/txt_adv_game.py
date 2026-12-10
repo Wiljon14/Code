@@ -30,7 +30,7 @@ def data_writer(name_of_data_file, file_location, data):
 
 allied_starting_value = {
     "player" : {
-        "name" : "",
+        "name" : "Hero",
         "age" : 16,
         "gold" : 15,
 
@@ -1466,7 +1466,8 @@ while running:
                 if place_writting_in == "":
                     pass
                 elif place_writting_in == "name_selector":
-                    characters["allied"]["player"]["name"] += event.text
+                    if len(characters["allied"]["player"]["name"]) < 8:
+                        characters["allied"]["player"]["name"] += event.text
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_RETURN:
                     place_writting_in = ""
